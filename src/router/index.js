@@ -9,7 +9,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      component: () => import('@/modules/public/views/PublicView.vue'),
+      component: () => import('@/layouts/public/PublicLayout.vue'),
       children: publicRoutes
     },
     {
