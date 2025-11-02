@@ -14,10 +14,12 @@ const router = createRouter({
     },
     {
       path: '/auth',
+      component: () => import('@/layouts/auth/AuthLayout.vue'),
       children: authRoutes
     },
     {
       path: '/admin',
+      component: () => import('@/layouts/admin/AdminLayout.vue'),
       children: adminRoutes
     },
 
