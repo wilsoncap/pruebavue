@@ -6,6 +6,7 @@ import AdminAside from './components/AdminAside.vue';
 import { ref } from 'vue';
 
 const openSidebar = ref(false)
+
 </script>
 
 <template>

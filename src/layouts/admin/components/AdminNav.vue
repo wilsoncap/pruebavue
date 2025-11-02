@@ -1,5 +1,7 @@
 <script setup>
 const openSidebar = defineModel()
+console.log('openSidebar Nav', openSidebar);
+
 </script>
 
 <template>
