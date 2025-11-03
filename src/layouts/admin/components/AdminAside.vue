@@ -20,7 +20,7 @@ import AdminNavLink from './AdminNavLink.vue';
             <li>
 
                 <AdminNavLink :to="{
-                    name: 'dashboard'
+                    name: 'admin.dashboard'
                 }">
                     <span class="inline-flex w-6 h-6 justify-center items-center">
                     <Icon icon="oi:dashboard" width="23" height="23" />

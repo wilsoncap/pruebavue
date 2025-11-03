@@ -4,8 +4,8 @@ const routes = [
 
     {
         path: 'dashboard',
-        name: 'dashboard',
-        component: () => import('@/modules/admin/submodules/dashboard/views/Dashboard.vue')
+        name: 'admin.dashboard',
+        component: () => import('@/modules/admin/dashboard/views/Dashboard.vue')
     }
 
 ]
