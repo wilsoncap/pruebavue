@@ -3,7 +3,7 @@ import FormInput from '@/modules/shared/components/FormInput.vue';
 import FormLabel from '@/modules/shared/components/FormLabel.vue';
 import MyButton from '@/modules/shared/components/MyButton.vue';
 import TextLink from '@/modules/shared/components/TextLink.vue';
-import { reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router'; 
 
@@ -11,15 +11,25 @@ const authStore = useAuthStore();
 const router = useRouter();
 const credentials = reactive({
     email: 'victor@codersfree.com',
-    password: '12345678'
+    password: '123456789'
 })
 
+const errors = ref([]);
+
 async function handleLogin(){
+
+    errors.value = [];
+
     try {
         await authStore.login(credentials)
         router.push('/')
     } catch (error) {
-        console.error(error);
+
+        const responseError = error.errors
+
+        for (const field in responseError) {
+            errors.value.push(responseError[field][0])  
+        }
         
     }
 }
@@ -30,6 +40,18 @@ async function handleLogin(){
     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
         Inicia seccion con tu cuenta
     </h1>
+    
+    <div v-if="errors.length" class="flex p-4 mb-4 text-sm text-red-800 rounded-2xl bg-red-400 border border-red-900" role="alert">
+        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        <span class="sr-only">Danger</span>
+        <div>
+            <span class="font-medium">Ensure that these requirements are met:</span>
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                <li v-for="error in errors">{{ error }}</li>
+            </ul>
+        </div>
+    </div>
+
     <form class="space-y-4 md:space-y-6" @submit.prevent="handleLogin">
         <div>
             <!-- <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label> -->
