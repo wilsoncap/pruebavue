@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import adminRoutes from '@/modules/admin/router/index';
 import authRoutes from '@/modules/auth/router/index';
 import publicRoutes from '@/modules/public/router/index';
+import {authGuard} from './guards/authGuard';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,11 +15,13 @@ const router = createRouter({
     },
     {
       path: '/auth',
+      meta: {requiresGuest: true},// meta data para los guard
       component: () => import('@/layouts/auth/AuthLayout.vue'),
       children: authRoutes
     },
     {
       path: '/admin',
+      meta: {requiresAuth: true},// meta data para los guard
       component: () => import('@/layouts/admin/AdminLayout.vue'),
       children: adminRoutes
     },
@@ -40,5 +43,7 @@ const router = createRouter({
     },*/
   ],
 })
+
+router.beforeEach(authGuard)
 
 export default router
