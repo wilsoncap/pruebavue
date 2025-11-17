@@ -6,6 +6,7 @@ const props = defineProps({
     }
 })
 
+//vas a comparar la varriable pros con lo que tenga buttonClasses
 const buttonClasses = {
   primary: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue',
   secondary: 'bg-gray-600 hover:bg-gray-700 focus:ring-gray',
