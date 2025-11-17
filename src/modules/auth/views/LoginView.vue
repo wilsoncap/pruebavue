@@ -9,6 +9,7 @@ import { useRouter } from 'vue-router';
 
 const authStore = useAuthStore();
 const router = useRouter();
+const isLoading = ref(false)
 const credentials = reactive({
     email: 'victor@codersfree.com',
     password: '123456789'
@@ -21,6 +22,7 @@ async function handleLogin(){
     errors.value = [];
 
     try {
+        isLoading.value = true
         await authStore.login(credentials)
         router.push('/')
     } catch (error) {
@@ -31,6 +33,8 @@ async function handleLogin(){
             errors.value.push(responseError[field][0])  
         }
         
+    }finally{
+        isLoading.value = false
     }
 }
 
@@ -80,7 +84,7 @@ async function handleLogin(){
         </div>
         <MyButton 
             type="submit"
-            color="dangerr"
+            :disabled="isLoading"
         >
             Sign in
         </MyButton>
