@@ -14,17 +14,24 @@
                     </button>
                 </template>
 
-                <DropdownItem :to="{name: 'admin.dashboard'}">
-                    Admin
-                </DropdownItem>
+                <template v-if="authStore.isAuthenticated">
+                    <DropdownItem :to="{name: 'admin.dashboard'}">
+                        Admin
+                    </DropdownItem>
+                    <button class="text-left block w-full px-4 py-2 leading-5 text-gray-700 hover:bg-gray-100">
+                        Logout
+                    </button>
+                </template>
 
-                <DropdownItem :to="{name: 'login'}">
-                    Iniciar Sesión
-                </DropdownItem>
-
-                <DropdownItem :to="{name: 'register'}">
-                    Registrarse
-                </DropdownItem>
+                <template v-else>
+                    <DropdownItem :to="{name: 'login'}">
+                        Iniciar Sesión
+                    </DropdownItem>
+    
+                    <DropdownItem :to="{name: 'register'}">
+                        Registrarse
+                    </DropdownItem>
+                </template>
 
             </DropdownMenu>
             <!-- Dropdown menu -->
@@ -89,6 +96,8 @@ import PublicNavLink from './PublicNavLink.vue';
 import AppLogo from '@/modules/shared/components/AppLogo.vue';
 import DropdownMenu from '@/modules/shared/components/DropdownMenu.vue';
 import DropdownItem from '@/modules/shared/components/DropdownItem.vue';
+import { useAuthStore } from '@/modules/auth/stores/authStore';
 
+const authStore = useAuthStore()
 const openMenu = ref(false)
 </script>
