@@ -6,10 +6,14 @@ defineProps({
   placeholder: String,
   required: Boolean,
 })
+
+const model = defineModel()
 </script>
 
 <template>
-    <input :type="type"
+    <input 
+    v-model="model"
+    :type="type"
     :name="name"
     :id="id"
     :placeholder="placeholder"

@@ -11,8 +11,8 @@ const authStore = useAuthStore();
 const router = useRouter();
 const isLoading = ref(false)
 const credentials = reactive({
-    email: 'victor@codersfree.com',
-    password: '123456789'
+    email: '',
+    password: ''
 })
 
 const errors = ref([]);
@@ -49,7 +49,7 @@ async function handleLogin(){
         <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
         <span class="sr-only">Danger</span>
         <div>
-            <span class="font-medium">Ensure that these requirements are met:</span>
+            <span class="font-medium">!Upss! Ha ocurriod un error:</span>
             <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
                 <li v-for="error in errors">{{ error }}</li>
             </ul>
@@ -63,11 +63,11 @@ async function handleLogin(){
                 Your email
              </FormLabel>
    
-            <FormInput type="email" name="email" id="email"  placeholder="name@company.com" />
+            <FormInput v-model="credentials.email" type="email" name="email" id="email"  placeholder="name@company.com" />
         </div>
         <div>
             <FormLabel for="password">Password</FormLabel>
-            <FormInput type="password" name="password" id="password" placeholder="••••••••" />
+            <FormInput v-model="credentials.password" type="password" name="password" id="password" placeholder="••••••••" />
         </div>
         <div class="flex items-center justify-between">
             <div class="flex items-start">
