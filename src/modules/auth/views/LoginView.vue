@@ -3,7 +3,26 @@ import FormInput from '@/modules/shared/components/FormInput.vue';
 import FormLabel from '@/modules/shared/components/FormLabel.vue';
 import MyButton from '@/modules/shared/components/MyButton.vue';
 import TextLink from '@/modules/shared/components/TextLink.vue';
+import { reactive } from 'vue';
+import { useAuthStore } from '../stores/authStore';
+import { useRouter } from 'vue-router'; 
 
+const authStore = useAuthStore();
+const router = useRouter();
+const credentials = reactive({
+    email: 'victor@codersfree.com',
+    password: '12345678'
+})
+
+async function handleLogin(){
+    try {
+        await authStore.login(credentials)
+        router.push('/')
+    } catch (error) {
+        console.error(error);
+        
+    }
+}
 
 </script>
 
@@ -11,29 +30,29 @@ import TextLink from '@/modules/shared/components/TextLink.vue';
     <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
         Inicia seccion con tu cuenta
     </h1>
-    <form class="space-y-4 md:space-y-6" action="#">
+    <form class="space-y-4 md:space-y-6" @submit.prevent="handleLogin">
         <div>
             <!-- <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label> -->
              <FormLabel for="email">
                 Your email
              </FormLabel>
    
-            <FormInput type="email" name="email" id="email"  placeholder="name@company.com" required />
+            <FormInput type="email" name="email" id="email"  placeholder="name@company.com" />
         </div>
         <div>
             <FormLabel for="password">Password</FormLabel>
-            <FormInput type="password" name="password" id="password" placeholder="••••••••" required />
+            <FormInput type="password" name="password" id="password" placeholder="••••••••" />
         </div>
         <div class="flex items-center justify-between">
             <div class="flex items-start">
                 <div class="flex items-center h-5">
-                    <input id="remember" aria-describedby="remember" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800" required="">
+                    <input id="remember" aria-describedby="remember" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800" >
                 </div>
                 <div class="ml-3 text-sm">
                     <label for="remember" class="text-gray-500 dark:text-gray-300">Remember me</label>
                 </div>
             </div>
-            <TextLink href="#">
+            <TextLink to="/">
                 Forgot password?
             </TextLink>
         </div>
@@ -46,7 +65,7 @@ import TextLink from '@/modules/shared/components/TextLink.vue';
         <!-- <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Sign in</button> -->
         <p class="text-sm font-light text-gray-500 dark:text-gray-400">
             Don’t have an account yet? 
-            <TextLink href="#">
+            <TextLink to="/">
                 Sign up
             </TextLink>
         </p>

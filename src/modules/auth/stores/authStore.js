@@ -2,7 +2,7 @@
 
 import { defineStore } from "pinia";
 import authService from "../services/authService";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 
 
 export const useAuthStore = defineStore('auth', ()=>{
